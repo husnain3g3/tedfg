@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    font-size: 42px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+    width: 300px;
+    height: 120px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+#yes {
+    background: #00c853;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+    background: #00e676;
+}
+
+#no {
+    position: absolute;
+    background: #d50000;
+    color: white;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Do you love me? ❤️</h1>
+
+<div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😜</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <h1 style="color:white;">
+            I LOVE YOU SO MUCH ❤️🥰 <br>
+            My depression Patient 💕
+        </h1>
+    `;
+    startHearts();
+});
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function startHearts() {
+    const interval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+
+    setTimeout(() => clearInterval(interval), 10000);
+}
+</script>
+
+</body>
+</html>
